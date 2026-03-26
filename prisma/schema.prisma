@@ -1,0 +1,142 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id    Int     @id @default(autoincrement())
+  email String  @unique
+  name  String?
+}
+
+model Patient {
+  id                    Int              @id @default(autoincrement())
+  nombre                String
+  sexo                  String
+  contacto              String
+  fecha_nacimiento      String
+  Edad                  String
+  informacion_adicional String?
+  fecha_registro        DateTime         @default(now()) // Campo agregado para la fecha de registro
+  PatientHistory        PatientHistory[]
+  Study                 Study[]
+  agenda                Agenda[]
+}
+
+model Pregnancies {
+  id               Int             @id @default(autoincrement())
+  anoParto         String
+  termino          String
+  resolucion       String
+  sexo             String
+  peso             String
+  evolucion        String
+  alimentacion     String
+  comentarios      String
+  PatientHistory   PatientHistory? @relation(fields: [patientHistoryId], references: [id])
+  patientHistoryId Int?
+}
+
+model PatientHistory {
+  id                          Int           @id @default(autoincrement())
+  patient                     Patient       @relation(fields: [patientId], references: [id])
+  patientId                   Int
+  menarca                     String
+  ritmo                       String
+  ivsa                        String
+  parejas                     String
+  g                           String
+  p                           String
+  a                           String
+  c                           String
+  mpf                         String
+  fum                         String
+  fpp                         String
+  embarazoEctopico            String
+  cancerFamiliar              String
+  dispareunia                 String
+  tratamientoHormonal         String
+  dismenorrea                 String
+  enfermedades                String
+  medicamentos                String
+  adicciones                  String
+  alergias                    String
+  transfusiones               String
+  quirurgicos                 String
+  grupoSanguineo              String
+  antecedentesNoPatologicos   String
+  antecedesntesFamOncologicos String
+  pregnancies                 Pregnancies[]
+}
+
+model Study {
+  id                      Int     @id @default(autoincrement())
+  patient                 Patient @relation(fields: patientId, references: id)
+  patientId               Int
+  fecha                   String
+  vulva_vagina            String?
+  colposcopia             String?
+  cervix                  String?
+  zonaTransformacion      String?
+  epitelioAcetoblanco     String?
+  bordes                  String?
+  superficie              String?
+  pruebaSchiller          String?
+  observaciones           String?
+  diagnosticoColposcopico String?
+  otras                   String?
+  planAccion              String?
+  imagenes                String?
+  pdfPath              String?  
+  VisibilidadEscamoColumnar    String?
+  EpitelioEscamosoOriginal     String?
+  EpitelioComular              String?
+  EpitelioEscamosoOriginalMetaplasico String?
+  PrincipiosGenerales          String?
+  GradoUno                     String?
+  GradoDos                     String?
+  Hallazgos                    String? 
+
+}
+model Clinic {
+  id          Int      @id @default(autoincrement())
+  clinica     String?
+  direccion   String?
+  responsable String?
+  cedula      String?
+  contacto      String?
+  horarioEntrada String?
+  horarioCierre String?
+  imageId     Int?     @unique
+  image       Image?   @relation(fields: [imageId], references: [id]) 
+}
+
+model Image {
+  id        Int      @id @default(autoincrement())
+  filePath  String  
+  isLogo    Boolean  @default(false) 
+  createdAt DateTime @default(now()) 
+  clinic    Clinic?
+}
+
+model Agenda {
+  id    Int      @id @default(autoincrement())
+  type String
+  start DateTime
+  end DateTime
+  duration  Int 
+  creatAt DateTime
+  patientId Int
+  patient  Patient  @relation(fields: [patientId], references: [id])
+}
+

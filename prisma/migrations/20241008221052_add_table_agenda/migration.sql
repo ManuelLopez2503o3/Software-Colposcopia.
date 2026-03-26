@@ -1,0 +1,8 @@
+-- CreateTable
+CREATE TABLE "Agenda" (
+    "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    "type" TEXT NOT NULL,
+    "start" DATETIME NOT NULL,
+    "end" DATETIME NOT NULL,
+    "creatAt" DATETIME NOT NULL
+);
